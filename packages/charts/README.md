@@ -84,6 +84,29 @@ Categories go on the y-axis and values grow to the right. The grid follows the
 value axis by default. Use the `tooltip` prop (not a `ChartTooltip` child) in
 horizontal charts.
 
+## Pie and donut
+
+```tsx
+<PieChart
+  title="Clientes por situação"
+  data={[
+    {situacao: 'Cancelado', clientes: 45},
+    {situacao: 'Inadimplente', clientes: 30},
+    {situacao: 'Cancelado e inadimplente', clientes: 25},
+  ]}
+  labelKey="situacao"
+  valueKey="clientes"
+  valueLabel="Clientes"
+  tooltip
+/>
+```
+
+`PieChart` is a separate component: a pie has no x/y scale, so it is not a
+`Chart` mark. Use it for the split of one total between a few categories (up to
+5 or 6); to compare values, prefer horizontal bars. Slices follow the order of
+`data`, clockwise from 12 o'clock, and the legend spells out each value and
+share. `innerRadius={0.6}` makes a donut.
+
 ## Accessibility
 
 Every chart is exposed as one image with a text alternative (WCAG 1.1.1):
@@ -98,6 +121,9 @@ Every chart is exposed as one image with a text alternative (WCAG 1.1.1):
   `dataTable={{xLabel, formatX, formatValue, maxRows}}`, or opt out with
   `dataTable={false}` when the same data is already on the page as a table. Charts
   with more than `maxRows` rows (default 1000) skip the table.
+- `PieChart` follows the same rules: its table has one row per slice, with the
+  value and the share, and the legend repeats both as visible text, so color is
+  never the only cue.
 - Grid, marks and axes are `aria-hidden`.
 - The tooltip is pointer-only: it is never focusable and never traps focus.
   There is no keyboard tooltip; keyboard and screen-reader users get the values

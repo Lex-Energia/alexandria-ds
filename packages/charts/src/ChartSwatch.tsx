@@ -19,7 +19,7 @@ import * as stylex from '@stylexjs/stylex';
 
 /**
  * Visual variant — drives shape.
- * - `'square'` — square chip (bar series)
+ * - `'square'` — square chip (bar series, pie slices)
  * - `'line'` — short stroke (line, dot, area, and other non-bar series)
  */
 export type ChartSwatchVariant = 'square' | 'line';
@@ -78,12 +78,12 @@ export const ChartSwatch = memo(ChartSwatchImpl);
 /**
  * Map a SeriesDef.type string to its swatch variant.
  *
- * Bar series get a square chip; everything else (line, dot, area, and any
+ * Filled marks (bar series, pie slices) get a square chip; everything else (line, dot, area, and any
  * other non-bar mark) gets a short stroke. Centralized so legend, tooltip,
  * and any custom chrome stay consistent.
  */
 export function swatchVariantForType(
   type: string | undefined,
 ): ChartSwatchVariant {
-  return type === 'bar' ? 'square' : 'line';
+  return type === 'bar' || type === 'pie' ? 'square' : 'line';
 }
