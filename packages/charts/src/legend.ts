@@ -11,7 +11,7 @@ import {DEFAULT_SERIES_COLOR, isUtilityMarkType, type SeriesDef} from './types';
 export interface LegendItem {
   label: string;
   color: string;
-  /** Mark type — determines swatch shape (square for bar, line for everything else) */
+  /** Mark type — determines swatch shape (square for bar and pie, line for everything else) */
   type?: string;
 }
 

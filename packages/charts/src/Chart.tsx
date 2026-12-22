@@ -39,7 +39,6 @@ import {computeLayout} from './layout';
 import {ChartProvider} from './ChartContext';
 import {Text} from '@pharos-ds/core';
 import {VStack, HStack} from '@pharos-ds/core';
-import {VisuallyHidden} from '@pharos-ds/core';
 import * as stylex from '@stylexjs/stylex';
 import {scaleLinear} from 'd3-scale';
 import {
@@ -47,6 +46,7 @@ import {
   fallbackChartLabel,
   type ChartDataTableOptions,
 } from './dataTable';
+import {ChartDataTable} from './ChartDataTable';
 import {isBandScale} from './utils';
 import {ChartLegend, type ChartLegendProps} from './ChartLegend';
 import {deriveLegendItems} from './legend';
@@ -358,30 +358,7 @@ export function Chart({
     [data, xKey, series, dataTable],
   );
   const tableElement = tableModel ? (
-    <VisuallyHidden as="div">
-      <table>
-        {accessibleName && <caption>{accessibleName}</caption>}
-        <thead>
-          <tr>
-            {tableModel.headers.map((h, i) => (
-              <th key={i} scope="col">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {tableModel.rows.map(row => (
-            <tr key={row.key}>
-              <th scope="row">{row.header}</th>
-              {row.cells.map((cell, i) => (
-                <td key={i}>{cell}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </VisuallyHidden>
+    <ChartDataTable model={tableModel} caption={accessibleName} />
   ) : null;
 
   // ─── Legend ────────────────────────────────────────────────────────────
