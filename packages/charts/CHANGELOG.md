@@ -1,5 +1,19 @@
 # @pharos-ds/charts
 
+# 1.0.14
+
+#### New Components
+
+- `PieChart`: gráfico de pizza e de rosca (`innerRadius`), com a paleta do tema, legenda com valor e percentual, tooltip e tabela oculta para leitor de tela.
+
+#### Contributors
+
+Thanks to everyone who contributed to this release:
+
+- @Caio-Silvestre
+
+---
+
 # 1.0.13
 
 ---
